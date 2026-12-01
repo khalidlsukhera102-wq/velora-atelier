@@ -1,0 +1,38 @@
+export const JOURNAL_STORIES = [
+  {
+    slug: "quiet-luxury",
+    title: "Issue 07: The Art of Quiet Luxury",
+    subtitle: "Why tactile honesty outlasts decorative excess",
+    date: "November 2026",
+    readTime: "6 min read",
+    image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1200&q=85",
+    excerpt: "In an era saturated by disposable trends, quiet luxury is an act of radical patience. It asks us to live with fewer things, crafted with uncompromising integrity.",
+  },
+  {
+    slug: "tivoli-travertine",
+    title: "Materiality: The Roman Quarries of Tivoli",
+    subtitle: "Inside ancient quarries that supplied imperial Rome",
+    date: "October 2026",
+    readTime: "8 min read",
+    image: "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=1200&q=85",
+    excerpt: "Carved from monolithic stone beds in historic Tivoli. How volcanic mineral springs created the signature porous striations of our Calvi plinths.",
+  },
+  {
+    slug: "belgian-linen",
+    title: "Behind the Loom: Belgian Flax Weaving",
+    subtitle: "Century-old Flemish textile traditions in Kortrijk",
+    date: "September 2026",
+    readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85",
+    excerpt: "From dew-retted European flax fields to master stone-washing with volcanic pumice. The making of our Master Suite linens.",
+  },
+  {
+    slug: "studio-kanso",
+    title: "Architect Spotlight: Studio Kanso",
+    subtitle: "Brutalist residential choreography in Kyoto and Copenhagen",
+    date: "August 2026",
+    readTime: "7 min read",
+    image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85",
+    excerpt: "We sit down with founder Kenji Morimoto to discuss reductive spatial harmony, negative space, and furniture as spatial punctuation.",
+  },
+];
