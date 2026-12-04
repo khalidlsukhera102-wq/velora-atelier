@@ -94,7 +94,7 @@ export default function DarkNavyHero() {
   };
 
   return (
-    <section className="relative w-full h-[100vh] min-h-[680px] max-h-[1100px] overflow-hidden bg-[#070A12] text-[#FAF9F6] flex items-center justify-center">
+    <section className="relative w-full min-h-[580px] sm:min-h-[680px] h-[100svh] max-h-[1100px] overflow-hidden bg-[#070A12] text-[#FAF9F6] flex items-center justify-center pb-14 sm:pb-0">
       {/* Background High-Resolution Dark Navy Imagery */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
         {/* Base Static Image for Instant SSR Display */}
@@ -117,11 +117,11 @@ export default function DarkNavyHero() {
       </div>
 
       {/* Main Hero Content: Elegant Large Typography */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 text-center flex flex-col items-center pt-8">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 text-center flex flex-col items-center pt-4 sm:pt-8">
         <div key={currentSlide.id} className="flex flex-col items-center animate-fade-in">
           {/* Tagline / Editorial Badge */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#070A12]/80 backdrop-blur-md border border-[#C2A878]/60 mb-6 text-[11px] font-medium tracking-[0.28em] uppercase text-[#C2A878] shadow-2xl">
-            <Sparkles className="w-3.5 h-3.5 text-[#C2A878]" />
+          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#070A12]/80 backdrop-blur-md border border-[#C2A878]/60 mb-5 sm:mb-6 text-[10px] sm:text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.28em] uppercase text-[#C2A878] shadow-2xl max-w-full">
+            <Sparkles className="w-3.5 h-3.5 text-[#C2A878] shrink-0" />
             <span>{currentSlide.tagline}</span>
           </div>
 
@@ -150,11 +150,11 @@ export default function DarkNavyHero() {
           </p>
 
           {/* Beautiful CTA Buttons: "Discover Collection" & "Explore More" */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-6 w-full sm:w-auto">
             {/* Primary CTA: Discover Collection */}
             <button
               onClick={() => scrollToSection(currentSlide.ctaLink)}
-              className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#FAF9F6] text-[#0B1120] hover:bg-[#C2A878] hover:text-white transition-all duration-500 font-medium text-xs tracking-[0.24em] uppercase shadow-[0_8px_30px_rgba(0,0,0,0.5)] min-w-[220px]"
+              className="group relative inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 bg-[#FAF9F6] text-[#0B1120] hover:bg-[#C2A878] hover:text-white transition-all duration-500 font-medium text-xs tracking-[0.2em] sm:tracking-[0.24em] uppercase shadow-[0_8px_30px_rgba(0,0,0,0.5)] w-full max-w-[270px] sm:w-auto sm:min-w-[220px]"
             >
               <span>{currentSlide.ctaText}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
@@ -163,7 +163,7 @@ export default function DarkNavyHero() {
             {/* Ghost CTA: Explore More */}
             <button
               onClick={() => scrollToSection(currentSlide.exploreLink)}
-              className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#070A12]/75 hover:bg-[#070A12] text-[#FAF9F6] border border-[#C2A878]/70 hover:border-[#C2A878] backdrop-blur-md transition-all duration-500 font-normal text-xs tracking-[0.24em] uppercase shadow-[0_8px_30px_rgba(0,0,0,0.5)] min-w-[200px]"
+              className="group inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 bg-[#070A12]/75 hover:bg-[#070A12] text-[#FAF9F6] border border-[#C2A878]/70 hover:border-[#C2A878] backdrop-blur-md transition-all duration-500 font-normal text-xs tracking-[0.2em] sm:tracking-[0.24em] uppercase shadow-[0_8px_30px_rgba(0,0,0,0.5)] w-full max-w-[270px] sm:w-auto sm:min-w-[200px]"
             >
               <span>{currentSlide.exploreText}</span>
               <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform duration-300 text-[#C2A878]" />

@@ -418,7 +418,7 @@ function ProductsContent() {
           </aside>
 
           {/* Product Grid Area */}
-          <main className="lg:col-span-9">
+          <div className="lg:col-span-9 min-w-0">
             {filteredProducts.length === 0 ? (
               <div className="text-center py-24 bg-[#090D18] border border-[#162138] p-8 space-y-4">
                 <Sparkles className="w-8 h-8 text-[#C2A878] mx-auto opacity-80" />
@@ -446,7 +446,7 @@ function ProductsContent() {
                 ))}
               </div>
             )}
-          </main>
+          </div>
         </div>
       </div>
 

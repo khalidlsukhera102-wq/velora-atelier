@@ -181,7 +181,7 @@ export default function ProductDetailClient({
             )}
 
             {/* Craftsmanship Guarantees Strip */}
-            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#162138] text-neutral-400">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#162138] text-neutral-400">
               <div className="flex items-center gap-3">
                 <Truck className="w-4 h-4 text-[#C2A878] shrink-0" />
                 <span className="text-[11px] leading-tight">
@@ -322,22 +322,22 @@ export default function ProductDetailClient({
 
               {/* Quantity & CTA Buttons */}
               <div className="space-y-3 pt-2">
-                <div className="flex gap-3">
+                <div className="flex flex-wrap sm:flex-nowrap gap-2.5 sm:gap-3">
                   {/* Quantity selector */}
-                  <div className="flex items-center border border-[#1A2640] bg-[#0C1222]">
+                  <div className="flex items-center border border-[#1A2640] bg-[#0C1222] shrink-0">
                     <button
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="p-3 text-neutral-400 hover:text-white transition-colors"
+                      className="p-2.5 sm:p-3 text-neutral-400 hover:text-white transition-colors"
                       aria-label="Decrease quantity"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="px-4 text-xs font-mono font-medium text-white">
+                    <span className="px-3 sm:px-4 text-xs font-mono font-medium text-white">
                       {quantity}
                     </span>
                     <button
                       onClick={() => setQuantity((q) => q + 1)}
-                      className="p-3 text-neutral-400 hover:text-white transition-colors"
+                      className="p-2.5 sm:p-3 text-neutral-400 hover:text-white transition-colors"
                       aria-label="Increase quantity"
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -347,16 +347,16 @@ export default function ProductDetailClient({
                   {/* Add to Bag CTA */}
                   <button
                     onClick={handleAddToCart}
-                    className="flex-1 bg-[#FAF9F6] text-[#070A12] hover:bg-[#C2A878] hover:text-white py-3.5 px-6 text-xs uppercase tracking-[0.2em] font-semibold transition-colors flex items-center justify-center gap-2.5 shadow-lg"
+                    className="flex-1 min-w-[155px] bg-[#FAF9F6] text-[#070A12] hover:bg-[#C2A878] hover:text-white py-3.5 px-4 sm:px-6 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] font-semibold transition-colors flex items-center justify-center gap-2 shadow-lg whitespace-nowrap"
                   >
-                    <ShoppingBag className="w-4 h-4" />
+                    <ShoppingBag className="w-4 h-4 shrink-0" />
                     <span>Add to Bag</span>
                   </button>
 
                   {/* Wishlist Button */}
                   <button
                     onClick={() => toggleWishlist(product.id)}
-                    className={`p-3.5 border transition-colors ${
+                    className={`p-3.5 border transition-colors shrink-0 ${
                       isFav
                         ? "border-rose-500/60 bg-rose-950/60 text-rose-400"
                         : "border-[#1A2640] text-neutral-400 hover:text-white bg-[#0C1222]"
@@ -383,7 +383,7 @@ export default function ProductDetailClient({
         {/* Detailed Tabs Section */}
         <div className="mt-20 border-t border-[#162138] pt-12">
           {/* Tab Navigation */}
-          <div className="flex border-b border-[#1A2640] overflow-x-auto gap-8">
+          <div className="flex border-b border-[#1A2640] overflow-x-auto gap-5 sm:gap-8 whitespace-nowrap">
             <button
               onClick={() => setActiveTab("details")}
               className={`pb-4 text-xs uppercase tracking-[0.2em] font-medium transition-all relative ${

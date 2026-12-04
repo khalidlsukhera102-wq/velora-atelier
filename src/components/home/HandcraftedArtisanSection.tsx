@@ -6,16 +6,13 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Sparkles,
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
   ArrowRight,
   Hammer,
   Feather,
   ShieldCheck,
   Compass,
 } from "lucide-react";
+import WorkshopVideoControls from "./WorkshopVideoControls";
 
 const CRAFT_HIGHLIGHTS = [
   {
@@ -45,35 +42,16 @@ const CRAFT_HIGHLIGHTS = [
 ];
 
 export default function HandcraftedArtisanSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const [videoLoaded, setVideoLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
-
-  const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-        setIsPlaying(false);
-      } else {
-        videoRef.current.play();
-        setIsPlaying(true);
-      }
-    }
-  };
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
-  };
 
   return (
     <section
+      ref={sectionRef}
       id="handcrafted-artisan"
-      className="relative w-full min-h-[920px] lg:min-h-[1020px] overflow-hidden bg-[#070A12] text-[#FAF9F6] py-24 sm:py-32 flex flex-col justify-between"
+      className="relative w-full min-h-[920px] lg:min-h-[1020px] overflow-hidden bg-[#070A12] text-[#FAF9F6] py-20 sm:py-32 flex flex-col justify-between"
     >
       {/* Background 1440p Quad HD Video with Graceful High-Res Fallback */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -87,13 +65,13 @@ export default function HandcraftedArtisanSection() {
           className="w-full h-full object-cover filter brightness-100 contrast-105"
         />
 
-        {/* Real 1440p Quad HD Footage: Artisan Hands Shaping & Carving Wood */}
+        {/* Real 1440p Quad HD Footage: Artisan Sketching on Paper */}
         {!hasError && (
           <video
             ref={videoRef}
             autoPlay
             loop
-            muted={isMuted}
+            muted
             playsInline
             preload="auto"
             poster="https://images.unsplash.com/photo-1455297463052-94abc38ba022?auto=format&fit=crop&w=2400&q=90"
@@ -215,23 +193,17 @@ export default function HandcraftedArtisanSection() {
       </div>
 
       {/* Floating Bottom Media Controls */}
-      <div className="relative z-20 flex justify-end px-6 md:px-12 mt-8">
-        <div className="flex items-center gap-2.5">
-          <button
-            onClick={togglePlay}
-            className="p-3 rounded-full bg-[#070A12]/80 text-white hover:text-[#C2A878] backdrop-blur-md border border-white/20 shadow-xl transition-all hover:scale-105"
-            aria-label={isPlaying ? "Pause background footage" : "Play background footage"}
-          >
-            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-          </button>
-          <button
-            onClick={toggleMute}
-            className="p-3 rounded-full bg-[#070A12]/80 text-white hover:text-[#C2A878] backdrop-blur-md border border-white/20 shadow-xl transition-all hover:scale-105"
-            aria-label={isMuted ? "Unmute audio" : "Mute audio"}
-          >
-            {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
-        </div>
+      <div className="relative z-20 flex justify-end px-4 sm:px-6 md:px-12 mt-8">
+        <WorkshopVideoControls
+          id="handcrafted-artisan"
+          sectionRef={sectionRef}
+          videoRef={videoRef}
+          audioLabel="Pencil & Paper"
+          targetVolume={0.75}
+          isPlaying={isPlaying}
+          onPlayingChange={setIsPlaying}
+          className="relative"
+        />
       </div>
     </section>
   );

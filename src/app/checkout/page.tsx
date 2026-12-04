@@ -103,7 +103,7 @@ export default function CheckoutPage() {
     <div className="bg-[#070A12] text-[#FAF9F6] min-h-screen py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Header */}
-        <div className="flex items-center justify-between pb-8 border-b border-[#162138] mb-10">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-8 border-b border-[#162138] mb-10">
           <div>
             <Link href="/" className="inline-block group">
               <span className="font-serif text-2xl tracking-[0.22em] text-white uppercase block font-light">
@@ -139,7 +139,7 @@ export default function CheckoutPage() {
             {/* Left Form Column */}
             <div className="lg:col-span-7 space-y-8">
               {/* Stepper Tabs */}
-              <div className="flex border-b border-[#1A2640] pb-4 gap-8 text-xs uppercase tracking-[0.18em]">
+              <div className="flex flex-wrap sm:flex-nowrap border-b border-[#1A2640] pb-3 sm:pb-4 gap-4 sm:gap-8 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em]">
                 <button
                   type="button"
                   onClick={() => setStep("shipping")}
@@ -170,7 +170,7 @@ export default function CheckoutPage() {
                       Residential Delivery Destination
                     </h3>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="text-[10px] uppercase tracking-wider text-neutral-400 block mb-1">First Name</label>
                         <input
@@ -195,7 +195,7 @@ export default function CheckoutPage() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="text-[10px] uppercase tracking-wider text-neutral-400 block mb-1">Email</label>
                         <input
@@ -232,7 +232,7 @@ export default function CheckoutPage() {
                       />
                     </div>
 
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
                         <label className="text-[10px] uppercase tracking-wider text-neutral-400 block mb-1">City</label>
                         <input

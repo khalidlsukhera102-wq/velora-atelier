@@ -157,8 +157,8 @@ export default function Footer() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} className="space-y-2 max-w-md">
-                <div className="flex">
+              <form onSubmit={handleSubscribe} className="space-y-2 max-w-md w-full">
+                <div className="flex w-full min-w-0">
                   <input
                     type="email"
                     value={email}
@@ -168,14 +168,14 @@ export default function Footer() {
                     }}
                     placeholder="Enter your email address"
                     disabled={status === "loading"}
-                    className={`bg-neutral-900 border text-sm px-4 py-3 flex-1 text-white placeholder-neutral-500 focus:outline-none transition-colors ${
+                    className={`min-w-0 flex-1 bg-neutral-900 border text-sm px-3 sm:px-4 py-3 text-white placeholder-neutral-500 focus:outline-none transition-colors ${
                       status === "error" ? "border-red-500/80 focus:border-red-400" : "border-neutral-800 focus:border-[#C2A878]"
                     }`}
                   />
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="bg-[#FAF9F6] text-[#141211] px-5 py-3 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#C2A878] hover:text-white transition-colors flex items-center gap-1.5 disabled:opacity-70 disabled:cursor-not-allowed shrink-0"
+                    className="bg-[#FAF9F6] text-[#141211] px-4 sm:px-5 py-3 text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold hover:bg-[#C2A878] hover:text-white transition-colors flex items-center gap-1.5 disabled:opacity-70 disabled:cursor-not-allowed shrink-0"
                   >
                     {status === "loading" ? (
                       <>

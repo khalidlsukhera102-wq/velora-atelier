@@ -1,40 +1,22 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Sparkles, ArrowDown, Play, Pause, Volume2, VolumeX } from "lucide-react";
+import { Sparkles, ArrowDown } from "lucide-react";
+import WorkshopVideoControls from "./WorkshopVideoControls";
 
 export default function CinematicWoodPreparation() {
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const [videoLoaded, setVideoLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
-
-  const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-        setIsPlaying(false);
-      } else {
-        videoRef.current.play();
-        setIsPlaying(true);
-      }
-    }
-  };
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
-  };
 
   return (
     <section
+      ref={sectionRef}
       id="wood-preparation"
-      className="relative w-full h-[100vh] min-h-[640px] max-h-[1050px] overflow-hidden bg-[#070A12] text-[#FAF9F6] flex items-center justify-center my-0"
+      className="relative w-full min-h-[600px] sm:min-h-[640px] h-[100svh] max-h-[1050px] overflow-hidden bg-[#070A12] text-[#FAF9F6] flex items-center justify-center my-0 pb-16 sm:pb-0"
     >
       {/* Background HD Video & Graceful Fallback */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -54,7 +36,7 @@ export default function CinematicWoodPreparation() {
             ref={videoRef}
             autoPlay
             loop
-            muted={isMuted}
+            muted
             playsInline
             preload="auto"
             poster="https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=2400&q=90"
@@ -158,22 +140,15 @@ export default function CinematicWoodPreparation() {
       </div>
 
       {/* Floating Bottom Media Controls */}
-      <div className="absolute bottom-8 right-8 md:right-12 z-20 flex items-center gap-2.5">
-        <button
-          onClick={togglePlay}
-          className="p-3 rounded-full bg-[#070A12]/80 text-white hover:text-[#C2A878] backdrop-blur-md border border-white/20 shadow-xl transition-all hover:scale-105"
-          aria-label={isPlaying ? "Pause background footage" : "Play background footage"}
-        >
-          {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-        </button>
-        <button
-          onClick={toggleMute}
-          className="p-3 rounded-full bg-[#070A12]/80 text-white hover:text-[#C2A878] backdrop-blur-md border border-white/20 shadow-xl transition-all hover:scale-105"
-          aria-label={isMuted ? "Unmute audio" : "Mute audio"}
-        >
-          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-        </button>
-      </div>
+      <WorkshopVideoControls
+        id="wood-preparation"
+        sectionRef={sectionRef}
+        videoRef={videoRef}
+        audioLabel="Workshop Saw"
+        targetVolume={0.6}
+        isPlaying={isPlaying}
+        onPlayingChange={setIsPlaying}
+      />
     </section>
   );
 }

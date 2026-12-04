@@ -94,9 +94,9 @@ export default function CategoryPageClient({
   }, [products, inStockOnly, selectedMaterial, sortBy]);
 
   return (
-    <div className="bg-[#070A12] text-[#FAF9F6] min-h-screen">
+    <div className="bg-[#070A12] text-[#FAF9F6] min-h-screen w-full overflow-x-clip">
       {/* Category Hero Banner */}
-      <section className="relative aspect-[21/9] min-h-[360px] md:min-h-[440px] flex items-end overflow-hidden border-b border-[#162138]">
+      <section className="relative w-full min-h-[340px] sm:min-h-[380px] md:min-h-[440px] lg:aspect-[21/9] flex items-end overflow-hidden border-b border-[#162138]">
         <Image
           src={definition.heroImage}
           alt={definition.title}

@@ -48,22 +48,22 @@ export default function Navbar() {
         }`}
         onMouseLeave={() => setActiveMegaMenu(null)}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-2">
           {/* Left: Brand Identity & Mobile Menu Toggle */}
-          <div className="flex items-center gap-4 md:gap-8">
+          <div className="flex items-center gap-2 sm:gap-4 md:gap-8 min-w-0">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-              className="lg:hidden w-11 h-11 flex items-center justify-center text-neutral-300 hover:text-white transition-colors -ml-2"
+              className="lg:hidden w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-neutral-300 hover:text-white transition-colors -ml-1.5 sm:-ml-2 shrink-0"
               aria-label="Open mobile menu"
             >
               <Menu className="w-5 h-5" />
             </button>
 
             <Link href="/" className="inline-block group shrink-0">
-              <span className="font-serif text-2xl md:text-3xl tracking-[0.22em] text-white uppercase block font-light">
+              <span className="font-serif text-xl sm:text-2xl md:text-3xl tracking-[0.16em] sm:tracking-[0.22em] text-white uppercase block font-light">
                 VÉLORA
               </span>
-              <span className="text-[9px] tracking-[0.38em] uppercase text-[#C2A878] block -mt-1 font-light group-hover:text-white transition-colors">
+              <span className="text-[8px] sm:text-[9px] tracking-[0.28em] sm:tracking-[0.38em] uppercase text-[#C2A878] block -mt-1 font-light group-hover:text-white transition-colors">
                 Atelier · Living
               </span>
             </Link>
@@ -102,11 +102,11 @@ export default function Navbar() {
           </nav>
 
           {/* Right: Actions */}
-          <div className="flex items-center gap-4 md:gap-5 text-neutral-300">
+          <div className="flex items-center gap-1.5 sm:gap-3.5 md:gap-5 text-neutral-300 shrink-0">
             {/* Search */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="p-1.5 hover:text-white transition-colors"
+              className="p-2 hover:text-white transition-colors"
               aria-label="Search furniture and collections"
             >
               <Search className="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]" />
@@ -115,7 +115,7 @@ export default function Navbar() {
             {/* Account */}
             <Link
               href="/account"
-              className="hidden sm:inline-block p-1.5 hover:text-white transition-colors"
+              className="hidden sm:inline-block p-2 hover:text-white transition-colors"
               aria-label="Account profile"
             >
               <User className="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]" />
@@ -124,12 +124,12 @@ export default function Navbar() {
             {/* Wishlist */}
             <button
               onClick={() => setIsWishlistOpen(true)}
-              className="relative p-1.5 hover:text-white transition-colors"
+              className="relative p-2 hover:text-white transition-colors"
               aria-label="Open wishlist"
             >
               <Heart className="w-4 h-4 md:w-5 md:h-5 stroke-[1.5]" />
               {wishlist.length > 0 && (
-                <span className="absolute 0 top-0.5 right-0.5 bg-[#C2A878] text-[#070A12] text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
+                <span className="absolute top-0.5 right-0.5 bg-[#C2A878] text-[#070A12] text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
                   {wishlist.length}
                 </span>
               )}
@@ -138,7 +138,7 @@ export default function Navbar() {
             {/* Shopping Bag */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-1.5 hover:text-white transition-colors group"
+              className="relative p-2 hover:text-white transition-colors group"
               aria-label="Open shopping bag"
             >
               <ShoppingBag className="w-4 h-4 md:w-5 md:h-5 stroke-[1.5] group-hover:scale-105 transition-transform" />

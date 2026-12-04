@@ -93,7 +93,7 @@ export default function DesignSketchesSection() {
         </div>
 
         {/* Study Selector Tabs */}
-        <div className="flex flex-wrap gap-3 mb-10">
+        <div className="flex flex-wrap gap-2.5 sm:gap-3 mb-10">
           {SKETCH_STUDIES.map((item, index) => (
             <button
               key={item.id}
@@ -101,31 +101,31 @@ export default function DesignSketchesSection() {
                 setActiveTab(index);
                 setViewMode("sketch");
               }}
-              className={`text-xs uppercase tracking-[0.2em] px-5 py-3 transition-all duration-300 flex items-center gap-2.5 ${
+              className={`text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] px-3.5 sm:px-5 py-2.5 sm:py-3 transition-all duration-300 flex items-center gap-2 text-left ${
                 activeTab === index
                   ? "bg-[#18233C] text-white border-b-2 border-[#C2A878] font-medium"
                   : "text-neutral-400 hover:text-white bg-[#0E1527]/60 hover:bg-[#121B30]"
               }`}
             >
-              <Compass className="w-3 h-3 text-[#C2A878]" />
+              <Compass className="w-3 h-3 text-[#C2A878] shrink-0" />
               <span>{item.pieceName}</span>
             </button>
           ))}
         </div>
 
         {/* Interactive Sketch vs Prototype Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Visual Display Container */}
-          <div className="lg:col-span-7 flex flex-col space-y-4">
+          <div className="lg:col-span-7 flex flex-col space-y-4 min-w-0">
             {/* View Mode Toggle: Sketch vs Finished Piece */}
-            <div className="flex items-center justify-between pb-2">
-              <span className="text-[11px] font-mono tracking-widest text-[#C2A878] uppercase">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
+              <span className="text-[10px] sm:text-[11px] font-mono tracking-widest text-[#C2A878] uppercase">
                 {study.category}
               </span>
-              <div className="flex items-center gap-1 bg-[#10172A] p-1 border border-[#223356]">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-1 bg-[#10172A] p-1 border border-[#223356] self-start sm:self-auto max-w-full">
                 <button
                   onClick={() => setViewMode("sketch")}
-                  className={`text-[10px] tracking-widest uppercase px-3 py-1.5 transition-colors ${
+                  className={`text-[9px] sm:text-[10px] tracking-[0.06em] sm:tracking-widest uppercase px-2 sm:px-3 py-1.5 transition-colors whitespace-nowrap ${
                     viewMode === "sketch"
                       ? "bg-[#FAF9F6] text-[#0B1120] font-semibold"
                       : "text-neutral-400 hover:text-white"
@@ -135,7 +135,7 @@ export default function DesignSketchesSection() {
                 </button>
                 <button
                   onClick={() => setViewMode("prototype")}
-                  className={`text-[10px] tracking-widest uppercase px-3 py-1.5 transition-colors ${
+                  className={`text-[9px] sm:text-[10px] tracking-[0.06em] sm:tracking-widest uppercase px-2 sm:px-3 py-1.5 transition-colors whitespace-nowrap ${
                     viewMode === "prototype"
                       ? "bg-[#FAF9F6] text-[#0B1120] font-semibold"
                       : "text-neutral-400 hover:text-white"

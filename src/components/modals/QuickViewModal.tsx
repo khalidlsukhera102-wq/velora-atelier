@@ -43,7 +43,7 @@ export default function QuickViewModal() {
         role="dialog"
         aria-modal="true"
         aria-label={quickViewProduct.name}
-        className="relative w-full max-w-4xl bg-[#FAF9F6] shadow-2xl z-10 max-h-[90vh] overflow-y-auto animate-fade-in border border-neutral-200"
+        className="relative w-full max-w-4xl bg-[#FAF9F6] shadow-2xl z-10 max-h-[90vh] overflow-y-auto overflow-x-hidden animate-fade-in border border-neutral-200"
       >
         <button
           onClick={() => {
@@ -103,9 +103,9 @@ export default function QuickViewModal() {
           </div>
 
           {/* Details Area */}
-          <div className="p-6 md:p-8 flex flex-col justify-between space-y-6">
+          <div className="p-5 sm:p-6 md:p-8 flex flex-col justify-between space-y-6 min-w-0">
             <div>
-              <div className="flex items-center justify-between text-[11px] text-neutral-400 uppercase tracking-widest pr-8">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-widest pr-8">
                 <span>{quickViewProduct.room}</span>
                 <span className="font-mono text-neutral-500">{quickViewProduct.dimensions}</span>
               </div>
@@ -186,22 +186,22 @@ export default function QuickViewModal() {
 
             {/* Actions */}
             <div className="space-y-3 pt-4 border-t border-neutral-200">
-              <div className="flex gap-3">
+              <div className="flex flex-wrap lg:flex-nowrap gap-2 sm:gap-3">
                 {/* Quantity */}
-                <div className="flex items-center border border-neutral-300 bg-white">
+                <div className="flex items-center border border-neutral-300 bg-white shrink-0">
                   <button
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="p-2.5 text-neutral-500 hover:text-black"
+                    className="p-2 sm:p-2.5 text-neutral-500 hover:text-black"
                     aria-label="Decrease quantity"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
-                  <span className="px-3 text-xs font-mono font-semibold text-neutral-900">
+                  <span className="px-2.5 sm:px-3 text-xs font-mono font-semibold text-neutral-900">
                     {quantity}
                   </span>
                   <button
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="p-2.5 text-neutral-500 hover:text-black"
+                    className="p-2 sm:p-2.5 text-neutral-500 hover:text-black"
                     aria-label="Increase quantity"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -214,16 +214,16 @@ export default function QuickViewModal() {
                     addToCart(quickViewProduct, quantity, currentFinish);
                     setQuickViewProduct(null);
                   }}
-                  className="flex-1 bg-[#1A1817] text-[#FAF9F6] py-3 px-6 text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#C2A878] transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 min-w-[145px] bg-[#1A1817] text-[#FAF9F6] py-3 px-4 sm:px-6 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] font-medium hover:bg-[#C2A878] transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
                 >
-                  <ShoppingBag className="w-4 h-4" />
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
                   <span>Add to Bag</span>
                 </button>
 
                 {/* Wishlist toggle */}
                 <button
                   onClick={() => toggleWishlist(quickViewProduct.id)}
-                  className={`p-3 border transition-colors ${
+                  className={`p-3 border transition-colors shrink-0 ${
                     isWishlisted
                       ? "border-rose-300 bg-rose-50 text-rose-600"
                       : "border-neutral-300 text-neutral-700 hover:border-black"
